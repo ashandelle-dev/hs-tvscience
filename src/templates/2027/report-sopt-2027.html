@@ -1,0 +1,540 @@
+<!--
+  templateType: page
+  label: 2027 Report - State of Performance TV
+  isAvailableForNewContent: true
+-->
+{% extends "../../layouts/2027/base.html" %}
+
+{#
+  State of Performance TV 2027 (Figma SOPTV-2027, node 3:2). Every section is an editable module in the
+  drag-and-drop area, pre-filled with the Figma copy. Defaults only apply to pages created from this template.
+  Modules: Heading + Image (hero), Report Text (copy, chapters, side cards, sources), Report Chart (all charts),
+  Testimonial "card" layout (quotes). Images: File Manager 2027-reskin/sopt-2027 (2x).
+#}
+
+{% block body %}
+<main id="main-content">
+{% dnd_area "dnd_area" label="Report" %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/heading",
+        heading="The 2027 State of Performance TV",
+        header_tag="h1",
+        size="report",
+        weight="heavy",
+        align="center",
+        eyebrow="",
+        style={"spacing_top": "80", "spacing_bottom": "80"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/image",
+        image={"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-hero.webp", "alt": "A fan of streaming TV ad frames: a tennis match, a product shot, a portrait and more", "width": 2880, "height": 1064, "size_type": "exact", "loading": "eager"},
+        mobile_image={"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-hero-mobile.webp", "alt": "A fan of streaming TV ad frames: a tennis match, a product shot, a portrait and more", "width": 1760, "height": 1064, "size_type": "exact", "loading": "eager"},
+        width="full",
+        rounded=false,
+        caption="",
+        style={"spacing_top": "0", "spacing_bottom": "120"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Growth is getting harder to find — and harder to prove.</p><p>Marketers are searching for new ways to reach people before they compare options, make buying decisions, or tune out.</p><p>They’re working hard to earn attention, build trust, and make every dollar work harder.</p><p>That’s changing how marketers think about Performance TV. It’s no longer just a channel for broad reach or one more line in the media plan.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        aside={"aside_style": "note", "aside_position": "right", "icon": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-icon-clips.svg", "alt": "", "width": 24, "height": 24, "size_type": "exact", "loading": "lazy"}, "note": "<p>Performance TV combines the power of TV advertising with the precision of digital marketing, enabling brands to easily launch Connected TV and linear TV ad campaigns, optimize them with AI technology, and measure true business outcomes in real time.</p>", "list_title": "", "rows": []}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Marketers are using it earlier in the customer journey, connecting it with other channels, and tying it more closely to business outcomes.</p><p>The shift is already showing up in their plans. <strong>73% of marketers expect to increase their Performance TV budgets in 2027, up from 37% last year.</strong>¹ 63% expect to run more campaigns, and 95% expect Performance TV to play a role in their growth strategy.</p><p>But investment is only part of the story. Marketers are also under pressure to navigate the challenges shaping how and where they invest.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        aside={"aside_style": "list", "aside_position": "left", "icon": {"src": "", "alt": ""}, "note": "", "list_title": "Marketer’s top stressors in 2027", "rows": [{"figure": "41%", "caption": "struggle to find high-quality customers"}, {"figure": "37%", "caption": "are working to stand out from the competition"}, {"figure": "34%", "caption": "are focused on maintaining consumer trust"}]}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>These pressures point to an industry looking for growth and demanding clearer proof that its investments are working. That’s why tvScientific by Pinterest surveyed more than 500 marketing professionals: to uncover how they’re planning, measuring, and investing in Performance TV in 2027.</p><p>Here’s what they said.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="Performance TV is becoming a scaled growth investment.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>TV is one of the most trusted screens in consumers’ lives, and its adoption continues surging. 83% of consumers watch streaming TV in some capacity, and 70% subscribe to three or more streaming services.²</p><p>For marketers, Performance TV is taking a significant step forward in 2027.</p><p>The clearest sign is the money behind it. 73% of marketers expect their Performance TV budgets to increase this year. That’s up from just 37% last year, showing there’s intentional decisions to move from testing to investment.</p><p>This increase is part of a broader pattern. Marketers are planning more campaigns, connecting Performance TV to revenue goals, and making it part of their strategy.</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="donut",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "64", "spacing_bottom": "64"},
+        charts=[{"title": "", "items": [{"value": 73, "caption": "say their Performance TV budget will increase in 2027, up from 37% last year.", "highlight": false}, {"value": 63, "caption": "expect to run more Performance TV campaigns, up from 55% last year.", "highlight": false}, {"value": 73, "caption": "say Performance TV was critical to achieving their company’s growth goals in 2026.", "highlight": false}, {"value": 95, "caption": "expect Performance TV to be a part of their company’s 2027 strategy to achieve revenue or growth goals.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Performance TV <a href='https://www.tvscientific.com/insight/real-results-from-lg-wildgrain-and-rockerbox-tvscientific'>drives real outcomes</a> as a part of a competitive, diversified media mix. Social and online video lead both planned budget share and perceived effectiveness, while Performance TV is among the channels marketers are prioritizing and relying on.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="bars",
+        unit="%",
+        title_align="left",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Top channels for media spend in 2027", "items": [{"value": 58, "caption": "Social Media", "highlight": false}, {"value": 43, "caption": "Online Video", "highlight": false}, {"value": 38, "caption": "Performance TV", "highlight": true}, {"value": 27, "caption": "Influencer / Creator Marketing", "highlight": false}, {"value": 25, "caption": "Search", "highlight": false}, {"value": 18, "caption": "Audio / Podcasts", "highlight": false}, {"value": 18, "caption": "Display", "highlight": false}, {"value": 15, "caption": "Email", "highlight": false}, {"value": 4, "caption": "Print / OOH", "highlight": false}]}, {"title": "Most effective channels in 2027", "items": [{"value": 60, "caption": "Social Media", "highlight": false}, {"value": 44, "caption": "Online Video", "highlight": false}, {"value": 35, "caption": "Performance TV", "highlight": true}, {"value": 28, "caption": "Influencer / Creator Marketing", "highlight": false}, {"value": 27, "caption": "Search", "highlight": false}, {"value": 22, "caption": "Audio / Podcasts", "highlight": false}, {"value": 19, "caption": "Display", "highlight": false}, {"value": 14, "caption": "Email", "highlight": false}, {"value": 3, "caption": "Print / OOH", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Performance TV’s place in the mix reflects how marketers are building a more connected media plan.</p><p>The stronger signal is the momentum behind the channel: marketers are committing more budget, planning more campaigns, and giving Performance TV a clearer role in achieving business goals.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="The winning audience strategy starts before active search.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>High-intent shoppers don’t appear out of nowhere. <a href='https://www.tvscientific.com/insight/the-future-of-tv-targeting-is-intent-not-behavior'>Intent is just starting earlier</a>.</p><p>It forms while people are exploring, planning and deciding what matters to them. For marketers, that creates an opportunity: reach people while their preferences are still taking shape, then stay connected as they move closer to a decision.</p><p>More than half of marketers say reaching high-intent audiences is one of Performance TV’s most important benefits.</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="ranked",
+        unit="%",
+        title_align="left",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Most important benefits of Performance TV", "items": [{"value": 56, "caption": "Ability to connect TV spend to measurable outcomes", "highlight": false}, {"value": 52, "caption": "Reaching high-intent audiences", "highlight": false}, {"value": 44, "caption": "AI optimization for campaign performance", "highlight": false}, {"value": 41, "caption": "Precise audience targeting capabilities", "highlight": false}, {"value": 35, "caption": "Scalability across audiences and platforms", "highlight": false}, {"value": 19, "caption": "Access to attentive, engaged viewers", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Finding those audiences has been a tall order. 26% say it was their biggest Performance TV challenge in 2026, second only to measuring performance and impact on revenue or other desired outcomes.</p><p>And marketers expect that challenge to continue throughout 2027.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="cards",
+        unit="%",
+        title_align="center",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Biggest Performance TV challenges in 2027", "items": [{"value": 29, "caption": "Measuring performance and impact on revenue or other desired outcomes", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-challenge-measuring.webp", "alt": "A TV ad with a conversion rate chart", "width": 480, "height": 480, "size_type": "exact", "loading": "lazy"}}, {"value": 22, "caption": "Finding high-intent audience", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-challenge-audience.webp", "alt": "Recommended audience segments with shopper portraits", "width": 480, "height": 480, "size_type": "exact", "loading": "lazy"}}, {"value": 18, "caption": "Developing ad creative quickly", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-challenge-creative.webp", "alt": "A stack of TV ad creatives", "width": 480, "height": 480, "size_type": "exact", "loading": "lazy"}}, {"value": 15, "caption": "Reporting on campaign performance", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-challenge-reporting.webp", "alt": "A path to purchase chart over a TV ad", "width": 480, "height": 480, "size_type": "exact", "loading": "lazy"}}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>The opportunity is to reach people while intent is forming, and connect that early investment to what happens next.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="narrow",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 72, "caption": "say it’s critical to reach shoppers before they begin actively searching for or comparing products.", "highlight": false}, {"value": 50, "caption": "say high-intent shoppers is one of the audiences they will prioritize most this year", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>This moves Performance TV earlier in the journey, giving marketers more time to shape consideration before a shopper reaches a search box, comparison page, or final decision.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/testimonial",
+        layout="card",
+        quote={"value": "[Testing Pinterest’s high-intent audiences on streaming TV] showed that we can expand beyond our existing audience strategy without sacrificing efficiency. The incremental reach and performance were both strong."},
+        author_name="Brian Robbins",
+        author_title="Head of Affiliate Marketing",
+        author_company="LG",
+        author_photo={"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-avatar-brian-robbins.webp", "alt": "Brian Robbins", "width": 160, "height": 160, "size_type": "exact", "loading": "lazy"},
+        testimonial_image={"src": "", "alt": ""},
+        logo={"src": "", "alt": ""},
+        more_quotes=[],
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="Brand and performance are sharing the same screen.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>Marketers are using Performance TV for more than one role.</p><p>Some use it primarily to build brand awareness. Others use it to drive performance outcomes. And others use it equally for both.</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="donut",
+        unit="%",
+        title_align="center",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "How marketers are using Performance TV in 2027", "items": [{"value": 43, "caption": "Primarily for brand marketing", "highlight": false}, {"value": 35, "caption": "Primarily for performance marketing", "highlight": false}, {"value": 22, "caption": "Brand and performance marketing equally", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>That mix reflects a channel that can flex with the goals of the business. More marketers are also connecting Performance TV with outcomes across the funnel, from awareness to pipeline and sales.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 70, "caption": "say Performance TV plays an important role in generating pipeline.", "highlight": false}, {"value": 71, "caption": "say sales have increased since adding Performance TV to their media mix.", "highlight": false}, {"value": 70, "caption": "say brand awareness has increased since adding Performance TV to their media mix.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>These numbers point to a broader expectation: marketers want Performance TV to support both the growth people notice and the growth the business can measure.</p><p>The evaluation lens is changing, too. Sales and revenue are the most important outcomes for 54% of marketers, while 56% say connecting TV spend to measurable outcomes is Performance TV’s most important benefit.</p><p>That expectation extends beyond the TV screen.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stats",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 68, "caption": "say cohesive campaigns across TV and social media are becoming more important.", "highlight": false}, {"value": 67, "caption": "say retargeting consumers after TV exposure improves campaign effectiveness.", "highlight": false}, {"value": 74, "caption": "value solutions that make it easier to extend TV campaigns into display.", "highlight": false}, {"value": 72, "caption": "say they are more likely to invest in Performance TV when they have a clear way to re-engage those audiences on social media.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="sequence",
+        unit="%",
+        title_align="left",
+        panel="outline",
+        chart_width="wide",
+        style={"spacing_top": "0", "spacing_bottom": "0"},
+        charts=[{"title": "TV is becoming part of a sequence:", "items": [{"value": 0, "caption": "Reach on the big screen", "highlight": false}, {"value": 0, "caption": "Re-engage where people keep exploring", "highlight": false}, {"value": 0, "caption": "Measure what happens next", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>As marketers connect Performance TV to a broader range of business outcomes, the next question becomes more important: where, exactly, does that value show up?</p><p>That question leads directly to measurement.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="Measurement is where growth hits the wall.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>Performance TV is taking on more responsibility in the media plan. Now marketers need the measurement to keep up.</p><p>95% of marketers expect Performance TV to play a role in their 2027 growth strategy. But proving its impact is still hard: 60% say a lack of transparency in Performance TV reporting is one of the biggest risks to their team’s success.</p><p>The demand for the channel is there, but marketers need the infrastructure to explain how Performance TV contributes alongside everything else.</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="ranked",
+        unit="%",
+        title_align="left",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Top challenges in measuring Performance TV alongside other channels", "items": [{"value": 47, "caption": "Inconsistent measurement standards", "highlight": false}, {"value": 45, "caption": "Limited tools or technology integrations", "highlight": false}, {"value": 40, "caption": "Difficulty proving incrementality", "highlight": false}, {"value": 34, "caption": "Privacy regulations or data restrictions", "highlight": false}, {"value": 27, "caption": "Siloed data and platforms", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>The pressure is moving closer to business outcomes.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 27, "caption": "say measuring performance and impact on revenue was their biggest Performance TV challenge in 2026.", "highlight": false}, {"value": 29, "caption": "expect measuring performance and impact on revenue to be the biggest challenge in 2027.", "highlight": false}, {"value": 48, "caption": "want to use more advanced measurement, such as incrementality testing.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>This tells us that marketers are preparing to invest in better answers. And those answers need to connect across the media plan.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="donut",
+        unit="%",
+        title_align="center",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Channels marketers want to integrate with Performance TV measurement", "items": [{"value": 84, "caption": "Social", "highlight": false}, {"value": 42, "caption": "Search", "highlight": false}, {"value": 34, "caption": "Display", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Social leads because TV doesn’t end when the spot ends. The next interaction can happen in another channel, on another screen, at another point in the journey.</p><p><a href='https://www.tvscientific.com/partners'>Measurement</a> has to follow that journey. It can’t sit at the end of the campaign. It has to connect exposure, action, and outcome while the plan is still moving.</p><p>That expectation is shaping how marketers evaluate the next wave of tech, too. As AI becomes more common in targeting, creative, and optimization, adoption alone won’t be enough.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/testimonial",
+        layout="card",
+        quote={"value": "Measurement is most valuable when it helps marketers separate correlation from true business impact. By partnering with tvScientific by Pinterest, we’re helping brands better understand the incremental contribution of Performance TV and make more informed decisions about media investment and optimization."},
+        author_name="Trevor Testwuide",
+        author_title="CEO",
+        author_company="Measured",
+        author_photo={"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-avatar-trevor-testwuide.webp", "alt": "Trevor Testwuide", "width": 160, "height": 160, "size_type": "exact", "loading": "lazy"},
+        testimonial_image={"src": "", "alt": ""},
+        logo={"src": "", "alt": ""},
+        more_quotes=[],
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="AI adoption is giving way to accountability.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>As AI is becoming part of campaign workflows, marketers are increasingly under pressure to show what it changes.</p><p>And that pressure is coming from both inside and outside the organization.</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 59, "caption": "feel pressure from leadership to demonstrate measurable results from AI.", "highlight": false}, {"value": 62, "caption": "feel pressure from the market to demonstrate measurable results from AI.", "highlight": false}, {"value": 55, "caption": "say they feel their job is at risk if they don’t embrace AI.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Marketers already see AI as part of <a href='https://www.tvscientific.com/tvscientific-ai'>Performance TV’s next phase</a>.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 44, "caption": "say AI optimization for campaign performance is an important benefit.", "highlight": false}, {"value": 37, "caption": "say using AI to generate ads will be the biggest Performance TV trend for 2027.", "highlight": false}, {"value": 26, "caption": "say using AI to optimize ad spend will be the biggest Performance TV trend for 2027.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Today, marketers use AI across the campaign process.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="cards",
+        unit="%",
+        title_align="center",
+        panel="grey",
+        chart_width="wide",
+        style={"spacing_top": "48", "spacing_bottom": "48"},
+        charts=[{"title": "Where marketers are using AI today", "items": [{"value": 48, "caption": "Create ad creative", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-creative.webp", "alt": "A stack of sports TV ads", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}, {"value": 46, "caption": "Audience targeting", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-audience.webp", "alt": "Three audience portraits", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}, {"value": 40, "caption": "Accelerate creative testing", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-testing.webp", "alt": "Two ad variants, A and B", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}, {"value": 39, "caption": "Optimize bids in real time", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-bids.webp", "alt": "Manual and optimized bid curves", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}, {"value": 34, "caption": "Cross-channel optimization", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-cross-channel.webp", "alt": "A Pinterest pin on a phone", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}, {"value": 31, "caption": "Measurement and attribution", "highlight": false, "image": {"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-ai-measurement.webp", "alt": "A TV ad with a conversion rate chart", "width": 322, "height": 304, "size_type": "exact", "loading": "lazy"}}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>AI is already helping marketers make more creative and find the right audiences. tvScientific’s AI-powered <a href='https://www.tvscientific.com/creative-advisor'>Creative Advisor</a> predicts how ad creative will perform and receive actionable recommendations to optimize it. Its role is expanding into bids, cross-channel decisions, and measurement.</p><p>That’s where accountability becomes the next test. Marketers want AI that can <a href='https://www.tvscientific.com/insight/ai-optimization-in-ctv-advertising'>explain its recommendations, show its impact, and get better over time</a>, not just automate more tasks.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/testimonial",
+        layout="card",
+        quote={"value": "Creative Advisor analyzed our existing creative and provided recommendations we could implement quickly. By making small changes to the visibility of our branding throughout the ad, we drove more site visits without rebuilding the entire spot.”"},
+        author_name="Anastasia Jenkin",
+        author_title="Head of Affiliate and Creator Partnerships",
+        author_company="HigherDose",
+        author_photo={"src": "https://8975772.fs1.hubspotusercontent-na1.net/hubfs/8975772/2027-reskin/sopt-2027/sopt-2027-avatar-anastasia-jenkin.webp", "alt": "Anastasia Jenkin", "width": 160, "height": 160, "size_type": "exact", "loading": "lazy"},
+        testimonial_image={"src": "", "alt": ""},
+        logo={"src": "", "alt": ""},
+        more_quotes=[],
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>Together, these shifts mean a new phase for Performance TV is coming: greater investment, earlier audience engagement, broader business impact, and higher expectations for accountability.</p><p>The marketers best positioned for what comes next will connect those pieces into one measurable growth strategy.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="Growth is accelerating, but accountability must catch up.",
+        heading_size="chapter",
+        header_tag="h2",
+        content="<p>Performance TV is becoming a more important part of the growth plan. Marketers are reaching for it earlier in the customer journey, connecting it to more outcomes, and putting more budget behind it.</p><p>That momentum is clear:</p>",
+        style={"spacing_top": "80", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-chart",
+        chart_type="stat_bars",
+        unit="%",
+        title_align="left",
+        panel="none",
+        chart_width="wide",
+        style={"spacing_top": "80", "spacing_bottom": "80"},
+        charts=[{"title": "", "items": [{"value": 95, "caption": "of marketers expect Performance TV to play a role in their growth strategy", "highlight": false}, {"value": 73, "caption": "expect more budget for Performance TV in 2027.", "highlight": false}, {"value": 63, "caption": "plan to run more Performance TV campaigns.", "highlight": false}]}]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        content="<p>The marketers best positioned to grow will be the ones who:</p><ul><li>Reach people while intent is forming</li><li>Activate audiences across TV, social, and other channels</li><li>Measure impact across the customer journey</li><li>Use AI where it can improve performance in ways they can understand and prove</li></ul><p>More marketers are ready to invest in Performance TV.</p><p>The next advantage will belong to the teams that can turn attention into action, and action into growth. And then prove it.</p>",
+        style={"spacing_top": "48", "spacing_bottom": "48"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+  {% dnd_section full_width=true, padding={"top": "0px", "bottom": "0px", "left": "0px", "right": "0px"} %}
+    {% dnd_module
+        path="/tvScientific 2022 Atlas Pro/cli-build/modules/2027/report-text",
+        divider=true,
+        heading="Sources",
+        heading_size="small",
+        header_tag="h2",
+        text_size="small",
+        content="<p>1 - <strong>tvScientific by Pinterest, 2027 State of Performance TV Report (N=534), US, September 2026</strong> – All data in this report except where a different source is cited. For all year over year trends, this was compared to results from the <a href='https://www.tvscientific.com/ty-state-of-performance-tv-2026'>2026 State of Performance TV Report data</a>.</p><p>2 - tvScientific by Pinterest, <a href='https://www.tvscientific.com/ty-2026-consumer-trends-report'>2026 Consumer Trends Report</a>, US, February 2026, N=600 people who watch TV</p>",
+        style={"spacing_top": "80", "spacing_bottom": "120"}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+{% end_dnd_area %}
+</main>
+{% endblock body %}

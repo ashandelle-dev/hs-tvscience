@@ -1,0 +1,252 @@
+[
+  {
+    "name": "divider",
+    "label": "Start a new chapter (rule above)",
+    "type": "boolean",
+    "display": "toggle",
+    "default": false,
+    "help_text": "Adds the full-width grey rule that separates report chapters."
+  },
+  {
+    "name": "heading",
+    "label": "Heading (optional)",
+    "type": "text",
+    "default": ""
+  },
+  {
+    "name": "heading_size",
+    "label": "Heading size",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      [
+        "chapter",
+        "Chapter (100px)"
+      ],
+      [
+        "small",
+        "Small label (Sources)"
+      ]
+    ],
+    "default": "chapter"
+  },
+  {
+    "name": "header_tag",
+    "label": "Heading tag",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      [
+        "h2",
+        "H2"
+      ],
+      [
+        "h3",
+        "H3"
+      ],
+      [
+        "p",
+        "Paragraph"
+      ]
+    ],
+    "default": "h2"
+  },
+  {
+    "name": "content",
+    "label": "Text",
+    "type": "richtext",
+    "default": "<p>Add report copy here.</p>"
+  },
+  {
+    "name": "text_size",
+    "label": "Text size",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      [
+        "lead",
+        "Large (22px)"
+      ],
+      [
+        "small",
+        "Small (18px, footnotes)"
+      ]
+    ],
+    "default": "lead"
+  },
+  {
+    "name": "aside",
+    "label": "Side card",
+    "type": "group",
+    "children": [
+      {
+        "name": "aside_style",
+        "label": "Side card",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [
+            "none",
+            "None"
+          ],
+          [
+            "note",
+            "Note (icon + text)"
+          ],
+          [
+            "list",
+            "Stat list"
+          ]
+        ],
+        "default": "none"
+      },
+      {
+        "name": "aside_position",
+        "label": "Position",
+        "type": "choice",
+        "display": "radio",
+        "choices": [
+          [
+            "right",
+            "Right of the text"
+          ],
+          [
+            "left",
+            "Left of the text"
+          ]
+        ],
+        "default": "right"
+      },
+      {
+        "name": "icon",
+        "label": "Icon (note)",
+        "type": "image",
+        "responsive": true,
+        "resizable": true,
+        "show_loading": true,
+        "default": {
+          "src": "",
+          "alt": "",
+          "width": 0,
+          "height": 0,
+          "size_type": "auto",
+          "loading": "lazy"
+        }
+      },
+      {
+        "name": "note",
+        "label": "Note text",
+        "type": "richtext",
+        "default": ""
+      },
+      {
+        "name": "list_title",
+        "label": "List title",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "rows",
+        "label": "List rows",
+        "type": "group",
+        "occurrence": {
+          "min": 0,
+          "max": 8,
+          "sorting_label_field": "aside.rows.caption",
+          "default": 0
+        },
+        "children": [
+          {
+            "name": "figure",
+            "label": "Figure",
+            "type": "text",
+            "default": "41%"
+          },
+          {
+            "name": "caption",
+            "label": "Caption",
+            "type": "text",
+            "default": ""
+          }
+        ],
+        "default": []
+      }
+    ]
+  },
+  {
+    "name": "style",
+    "label": "Style",
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "spacing_top",
+        "label": "Space above",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [
+            "0",
+            "None"
+          ],
+          [
+            "24",
+            "24px"
+          ],
+          [
+            "48",
+            "48px"
+          ],
+          [
+            "64",
+            "64px"
+          ],
+          [
+            "80",
+            "80px"
+          ],
+          [
+            "120",
+            "120px"
+          ]
+        ],
+        "default": "48",
+        "help_text": "Desktop value. Phones get about half."
+      },
+      {
+        "name": "spacing_bottom",
+        "label": "Space below",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [
+            "0",
+            "None"
+          ],
+          [
+            "24",
+            "24px"
+          ],
+          [
+            "48",
+            "48px"
+          ],
+          [
+            "64",
+            "64px"
+          ],
+          [
+            "80",
+            "80px"
+          ],
+          [
+            "120",
+            "120px"
+          ]
+        ],
+        "default": "48",
+        "help_text": "Desktop value. Phones get about half."
+      }
+    ]
+  }
+]

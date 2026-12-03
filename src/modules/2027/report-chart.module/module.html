@@ -1,0 +1,176 @@
+{# Report charts: bar lists, ranked bars, donuts, big numbers, image cards and a step sequence.
+   Numbers count up and bars/arcs draw in when the chart scrolls into view (module.js + main.css "Report charts"). #}
+{% set pt = { "0": "pt-0", "24": "pt-4 md:pt-6", "48": "pt-6 md:pt-12", "64": "pt-8 md:pt-16", "80": "pt-10 md:pt-20", "120": "pt-16 md:pt-30" } %}
+{% set pb = { "0": "pb-0", "24": "pb-4 md:pb-6", "48": "pb-6 md:pb-12", "64": "pb-8 md:pb-16", "80": "pb-10 md:pb-20", "120": "pb-16 md:pb-30" } %}
+{% set kind = module.chart_type %}
+{% set grey = module.panel == "grey" %}
+{% set outline = module.panel == "outline" %}
+{% set wide = module.chart_width != "narrow" %}
+{% set unit = module.unit %}
+{% set align = "text-center" if module.title_align == "center" else "text-left" %}
+{% set charts = module.charts %}
+{% set chart = charts[0] %}
+{% set count = chart.items|length %}
+
+{# Grid columns by item count (literal classes so Tailwind keeps them) #}
+{% set donut_cols = { 1: "", 2: "grid-cols-2", 3: "grid-cols-1 sm:grid-cols-3", 4: "grid-cols-2 lg:grid-cols-4" } %}
+{% set stat_cols = { 1: "", 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "grid-cols-2 lg:grid-cols-4" } %}
+{% set card_cols = { 1: "", 2: "grid-cols-2", 3: "grid-cols-2 md:grid-cols-3", 4: "grid-cols-2 lg:grid-cols-4", 5: "grid-cols-2 md:grid-cols-3 lg:grid-cols-5", 6: "grid-cols-2 md:grid-cols-3 lg:grid-cols-6" } %}
+
+{% macro num(item) -%}{{ item.value|int }}{{ unit }}{%- endmacro %}
+
+{% macro title(t, classes) %}
+  {% if t %}<h3 class="m-0 text-balance text-subhead font-bold text-black md:text-report-title {{ align }} {{ classes }}">{{ t }}</h3>{% endif %}
+{% endmacro %}
+
+{% macro track(item, loop_index, classes) -%}
+  <div class="overflow-hidden bg-grey-100 {{ classes }}" aria-hidden="true">
+    <div class="report-fill h-full {% if item.highlight %}bg-tvgreen{% else %}bg-tvgreen-400{% endif %}" style="--w: {{ item.value|int }}%; --i: {{ loop_index }}"></div>
+  </div>
+{%- endmacro %}
+
+{# Panel wrapper: bars put the padding on each column instead #}
+{% set panel_classes = "" %}
+{% if grey %}
+  {% set panel_classes = "rounded-32 bg-grey-050" %}
+  {% if kind != "bars" %}
+    {% set panel_classes = panel_classes ~ " px-6 py-8 md:p-12" %}
+    {% if kind in ["donut", "cards"] %}{% set panel_classes = panel_classes ~ " md:pb-16" %}{% endif %}
+  {% endif %}
+{% elif outline %}
+  {% set panel_classes = "rounded-32 border-stroke-s border-solid border-grey-100 p-6 md:p-12" %}
+{% elif wide and kind in ["donut", "stat_bars", "stats"] %}
+  {% set panel_classes = "md:px-12" %}
+{% endif %}
+
+<section class="px-4 md:px-12 {{ pt[module.style.spacing_top] }} {{ pb[module.style.spacing_bottom] }}" data-report-chart>
+  <div class="mx-auto {% if wide %}max-w-report-wide{% else %}max-w-report{% endif %}">
+    <div class="{{ panel_classes }}">
+
+    {% if kind == "bars" %}
+      <div class="grid gap-6 {% if charts|length > 1 %}lg:grid-cols-2{% endif %}">
+        {% for c in charts %}
+          {# Each list animates on its own: the two lists stack on mobile #}
+          <div class="flex flex-col gap-8 {% if grey %}px-6 py-8 md:p-12{% endif %}" data-report-unit>
+            {{ title(c.title, "") }}
+            <ul class="m-0 flex list-none flex-col gap-6 p-0 md:gap-8">
+              {% for item in c.items %}
+                <li class="flex flex-col gap-2">
+                  <div class="flex items-baseline justify-between gap-4 text-body-loose text-black">
+                    <span>{{ item.caption }}</span><span class="shrink-0" data-count>{{ num(item) }}</span>
+                  </div>
+                  {{ track(item, loop.index0, "h-8 rounded-lg") }}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% elif kind == "ranked" %}
+      <div class="flex flex-col gap-8 md:gap-10">
+        {{ title(chart.title, "") }}
+        <ul class="m-0 flex list-none flex-col gap-8 p-0 md:gap-10">
+          {% for item in chart.items %}
+            <li class="flex items-center gap-4 md:gap-6">
+              <p class="m-0 w-24 shrink-0 text-heading-xl font-bold text-black md:w-report-figure md:text-report-stat-md" data-count>{{ num(item) }}</p>
+              <div class="flex min-w-0 flex-1 flex-col gap-3">
+                <p class="m-0 text-body-loose text-black">{{ item.caption }}</p>
+                {{ track(item, loop.index0, "h-8 rounded-lg") }}
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    {% elif kind == "donut" %}
+      <div class="flex flex-col gap-8">
+        {{ title(chart.title, "") }}
+        <ul class="m-0 grid list-none gap-x-6 gap-y-10 p-0 {{ donut_cols[count] or "grid-cols-2 lg:grid-cols-4" }}">
+          {% for item in chart.items %}
+            <li class="flex flex-col items-center gap-6 text-center">
+              {# Figma: 272px ring, 40px stroke in a 352px cell on a grey panel; 232px ring, 32px stroke otherwise #}
+              {% set ring = { "box": 272, "r": 116, "stroke": 40 } if grey else { "box": 232, "r": 100, "stroke": 32 } %}
+              <div class="relative w-full max-w-report-donut {% if grey %}lg:max-w-report-donut-lg lg:p-10{% endif %}">
+                <svg viewBox="0 0 {{ ring.box }} {{ ring.box }}" class="block h-auto w-full -rotate-90" aria-hidden="true">
+                  <circle cx="{{ ring.box / 2 }}" cy="{{ ring.box / 2 }}" r="{{ ring.r }}" fill="none" stroke-width="{{ ring.stroke }}" class="stroke-grey-100"></circle>
+                  <circle cx="{{ ring.box / 2 }}" cy="{{ ring.box / 2 }}" r="{{ ring.r }}" fill="none" stroke-width="{{ ring.stroke }}" pathLength="100" class="report-arc stroke-tvgreen-400" style="--v: {{ item.value|int }}; --i: {{ loop.index0 }}"></circle>
+                </svg>
+                <p class="absolute inset-0 m-0 flex items-center justify-center text-subhead font-bold text-black md:text-report-title" data-count>{{ num(item) }}</p>
+              </div>
+              <p class="m-0 text-balance {% if grey %}text-body-loose text-black md:text-lead{% else %}text-body-loose text-grey-350{% endif %}">{{ item.caption }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    {% elif kind == "stat_bars" or kind == "stats" %}
+      {{ title(chart.title, "mb-8") }}
+      <ul class="m-0 grid list-none gap-10 p-0 md:gap-8 {{ stat_cols[count] or "md:grid-cols-3" }}">
+        {% for item in chart.items %}
+          <li class="flex min-w-0 flex-col gap-4 md:gap-8">
+            <div class="flex items-center gap-4">
+              {% if kind == "stat_bars" %}
+                <div class="relative h-16 w-3 shrink-0 overflow-hidden rounded-pill bg-grey-100 md:h-report-bar" aria-hidden="true">
+                  <div class="report-rise absolute inset-x-0 bottom-0 bg-tvgreen-400" style="--h: {{ item.value|int }}%; --i: {{ loop.index0 }}"></div>
+                </div>
+                <p class="m-0 whitespace-nowrap text-display-sm font-bold text-black md:text-report-stat-md lg:text-report-stat" data-count>{{ num(item) }}</p>
+              {% else %}
+                <p class="m-0 whitespace-nowrap text-heading-xl font-bold text-black md:text-report-stat-md" data-count>{{ num(item) }}</p>
+              {% endif %}
+            </div>
+            <p class="m-0 text-body-loose text-grey-350">{{ item.caption }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+
+    {% elif kind == "cards" %}
+      {% set compact = count > 4 %}
+      <div class="flex flex-col {% if compact %}gap-8 md:gap-12{% else %}gap-7{% endif %}">
+        {{ title(chart.title, "") }}
+        <ul class="m-0 grid list-none gap-x-6 gap-y-10 p-0 {{ card_cols[count] or "grid-cols-2 lg:grid-cols-4" }} {% if compact %}lg:gap-x-7{% else %}lg:gap-x-12{% endif %}">
+          {% for item in chart.items %}
+            <li class="flex min-w-0 flex-col items-center {% if compact %}gap-5{% else %}gap-3{% endif %}">
+              {% if item.image.src %}
+                <img src="{{ item.image.src }}" alt="{{ item.image.alt }}" {% if item.image.width %}width="{{ item.image.width }}" height="{{ item.image.height }}"{% endif %} class="block h-auto w-full rounded-20" loading="lazy">
+              {% endif %}
+              {% if compact %}
+                <p class="m-0 text-report-figure-sm font-heavy text-black" data-count>{{ num(item) }}</p>
+                {{ track(item, loop.index0, "h-3 w-full rounded-pill") }}
+              {% else %}
+                <div class="flex w-full items-center gap-2">
+                  <p class="m-0 shrink-0 text-report-figure font-heavy text-black" data-count>{{ num(item) }}</p>
+                  {{ track(item, loop.index0, "h-3 min-w-0 flex-1 rounded-pill") }}
+                </div>
+              {% endif %}
+              <p class="m-0 text-balance text-center text-body-loose text-grey-350">{{ item.caption }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+    {% elif kind == "sequence" %}
+      {# One row on desktop for up to 4 steps; longer sequences stay stacked so they never overflow #}
+      {% set row = count <= 4 %}
+      <div class="flex flex-col items-center gap-4 text-center {% if row %}lg:flex-row lg:gap-8 lg:text-left{% endif %}">
+        {% if chart.title %}
+          <p class="m-0 text-body-loose text-black md:text-lead {% if row %}lg:min-w-0 lg:flex-1{% endif %}">{{ chart.title }}</p>
+          {% if row %}<span class="hidden self-stretch border-0 border-l-stroke-s border-solid border-grey-100 lg:block" aria-hidden="true"></span>{% endif %}
+        {% endif %}
+        <div class="flex flex-col items-center gap-4 {% if row %}lg:contents{% endif %}">
+          {% for item in chart.items %}
+            {% if not loop.first %}
+              <svg class="block h-report-arrow w-report-arrow shrink-0 rotate-90 {% if row %}lg:rotate-0{% endif %}" viewBox="0 0 62 62" fill="none" aria-hidden="true">
+                <circle cx="31" cy="31" r="31" class="fill-grey-050"></circle>
+                <path class="fill-black" fill-rule="evenodd" clip-rule="evenodd" d="M33.3737 22.793L42.0808 31.5001L33.3737 40.2072L31.9595 38.793L38.2524 32.5001H18.6666V30.5001H38.2524L31.9595 24.2072L33.3737 22.793Z"></path>
+              </svg>
+            {% endif %}
+            <p class="m-0 text-balance text-center text-report-figure font-heavy text-black {% if row %}lg:min-w-0 lg:flex-1{% endif %}">{{ item.caption }}</p>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    </div>
+  </div>
+</section>

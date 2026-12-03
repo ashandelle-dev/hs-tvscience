@@ -1,0 +1,50 @@
+{# Report copy column (900px) with an optional chapter rule + heading and an optional side card. #}
+{% set pt = { "0": "pt-0", "24": "pt-4 md:pt-6", "48": "pt-6 md:pt-12", "64": "pt-8 md:pt-16", "80": "pt-10 md:pt-20", "120": "pt-16 md:pt-30" } %}
+{% set pb = { "0": "pb-0", "24": "pb-4 md:pb-6", "48": "pb-6 md:pb-12", "64": "pb-8 md:pb-16", "80": "pb-10 md:pb-20", "120": "pb-16 md:pb-30" } %}
+{% set small = module.text_size == "small" %}
+{% set aside = module.aside %}
+{% set has_aside = aside.aside_style == "note" or (aside.aside_style == "list" and (aside.list_title or aside.rows|length)) %}
+
+{% macro side_card() %}
+  <aside class="flex w-full shrink-0 flex-col rounded-20 bg-grey-050 p-6 text-black md:p-8 lg:w-report-aside {% if aside.aside_style == "list" %}gap-6 md:gap-8{% else %}gap-4{% endif %}">
+    {% if aside.aside_style == "note" %}
+      {% if aside.icon.src %}<img src="{{ aside.icon.src }}" alt="{{ aside.icon.alt }}" width="24" height="24" class="block h-6 w-6" loading="lazy">{% endif %}
+      <div class="rte text-body-loose">{{ aside.note }}</div>
+    {% else %}
+      {% if aside.list_title %}<p class="m-0 text-lead font-bold leading-compact">{{ aside.list_title }}</p>{% endif %}
+      {% if aside.rows|length %}
+        <ul class="m-0 flex list-none flex-col gap-4 p-0">
+          {% for row in aside.rows %}
+            <li class="flex items-center gap-4 {% if not loop.first %}border-0 border-t-stroke-s border-solid border-grey-100 pt-4{% endif %}">
+              <span class="shrink-0 text-lead font-bold">{{ row.figure }}</span>
+              <span class="min-w-0 flex-1 text-body-loose">{{ row.caption }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endif %}
+  </aside>
+{% endmacro %}
+
+<section class="px-4 md:px-12 {{ pt[module.style.spacing_top] }} {{ pb[module.style.spacing_bottom] }}">
+  {% if module.divider %}
+    <hr class="mx-auto mb-16 mt-0 max-w-report-wide border-0 border-t-stroke-s border-solid border-grey-100 md:mb-32">
+  {% endif %}
+  <div class="mx-auto max-w-report">
+    {% if module.heading %}
+      {% if module.heading_size == "small" %}
+        <{{ module.header_tag }} class="m-0 mb-10 text-body-loose font-bold leading-compact text-black md:mb-16">{{ module.heading }}</{{ module.header_tag }}>
+      {% else %}
+        <{{ module.header_tag }} class="m-0 mb-10 text-heading-xl font-heavy text-black md:mb-16 md:text-display-sm lg:text-report-chapter">{{ module.heading }}</{{ module.header_tag }}>
+      {% endif %}
+    {% endif %}
+
+    <div class="{% if has_aside %}flex flex-col gap-8 md:gap-12 lg:flex-row lg:items-center{% endif %}">
+      {% if has_aside and aside.aside_position == "left" %}{{ side_card() }}{% endif %}
+      <div class="rte rte--report min-w-0 flex-1 text-black {% if small %}rte--report-sm text-body-loose{% else %}text-body-loose md:text-lead{% endif %}">
+        {{ module.content }}
+      </div>
+      {% if has_aside and aside.aside_position != "left" %}{{ side_card() }}{% endif %}
+    </div>
+  </div>
+</section>

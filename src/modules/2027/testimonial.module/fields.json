@@ -60,6 +60,12 @@
     "default": "Chief Marketing Officer, Earnin"
   },
   {
+    "name": "author_company",
+    "label": "Company (card layout, second line)",
+    "type": "text",
+    "default": ""
+  },
+  {
     "name": "author_photo",
     "label": "Small headshot beside the name (large image layout)",
     "type": "image",
@@ -92,6 +98,10 @@
       [
         "split",
         "Grey band: heading + button left, quote right (image = small headshot)"
+      ],
+      [
+        "card",
+        "Grey card, small round photo (reports; uses Author photo)"
       ]
     ],
     "default": "feature"
