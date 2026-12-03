@@ -68,6 +68,17 @@ module.exports = {
             "badge-sm": ["12px", { lineHeight: "0.9", letterSpacing: "-0.03em" }],
             label: ["12px", { lineHeight: "1.2" }],
             fine: ["8px", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+            // State of Performance TV report (Figma SOPTV-2027). Letter spacing is Figma's percent value.
+            "report-hero": ["150px", { lineHeight: "0.95", letterSpacing: "-0.01em" }], // 150 Heavy Headline
+            "report-chapter": ["100px", { lineHeight: "1", letterSpacing: "-0.01em" }], // 100 Heavy Headline
+            "report-stat": ["100px", { lineHeight: "0.95", letterSpacing: "-0.035em" }], // 100 Bold Headline
+            "report-stat-md": ["70px", { lineHeight: "0.95", letterSpacing: "-0.03em" }], // 70 Bold Headline
+            "report-title": ["38px", { lineHeight: "1.15", letterSpacing: "-0.015em" }], // 38 Bold Headline
+            "report-quote": ["38px", { lineHeight: "1.35", letterSpacing: "-0.015em" }], // 38 Reg Text
+            "report-figure": ["28px", { lineHeight: "1" }], // 28 Heavy Headline
+            "report-figure-sm": ["22px", { lineHeight: "1" }], // 22 Heavy Headline
+            lead: ["22px", { lineHeight: "1.4" }], // 22 Reg Text
+            "body-loose": ["18px", { lineHeight: "1.4" }], // 18 Reg Text
         },
 
         // Line heights (replaces Tailwind's) — for overriding a type token's default.
@@ -108,6 +119,8 @@ module.exports = {
                 30: "7.5rem",
                 header: "122px",
                 "header-sm": "88px",
+                "report-bar": "100px", // report stat: vertical bar beside the number
+                "report-arrow": "62px", // report sequence: arrow circle
             },
             width: {
                 "diagram-top": "72.24%", // Brain Trust connector art above the columns (924.66 / 1280)
@@ -120,10 +133,15 @@ module.exports = {
                 "hero-media": "819px", // product hero dashboard (bleeds past the right edge)
                 "hero-photo": "744px", // solutions hero photo (flush right)
                 "frame-img": "93.25%", // scrolling image inside a dark frame
+                "report-aside": "300px", // report text: side note / stat card
+                "report-figure": "150px", // report ranked bars: number column
                 "nav-posts": "408px", // Resources dropdown "Latest" column: post titles wrap to ~2 lines
             },
             maxWidth: {
                 feature: "1342px", // product / solutions media rows and panels
+                "report-wide": "1200px", // report charts, panels, chapter rules
+                "report-quote": "996px", // report quote card
+                report: "900px", // report copy column
                 diagram: "1280px", // Patents "Brain Trust" diagram row
                 site: "1248px", // header/footer/hero container
                 banner: "1226px", // offer banner box
@@ -136,6 +154,8 @@ module.exports = {
                 "hero-body": "469px", // media hero body copy
                 "feature-copy": "440px", // media split text (narrow)
                 "feature-copy-wide": "499px", // media split text (wide)
+                "report-donut": "232px", // report donut chart
+                "report-donut-lg": "352px", // report donut chart on a grey panel (272px ring + 40px padding)
             },
             maxHeight: {
                 "hero-contained": "32rem", // media hero "contained" image: keeps tall portrait art from stretching the band

@@ -1,0 +1,290 @@
+[
+  {
+    "name": "chart_type",
+    "label": "Chart",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      [
+        "bars",
+        "Bar list (label above each bar)"
+      ],
+      [
+        "ranked",
+        "Ranked bars (big number beside each bar)"
+      ],
+      [
+        "donut",
+        "Donuts"
+      ],
+      [
+        "stat_bars",
+        "Big numbers with a small vertical bar"
+      ],
+      [
+        "stats",
+        "Big numbers"
+      ],
+      [
+        "cards",
+        "Image cards with a bar"
+      ],
+      [
+        "sequence",
+        "Sequence (steps with arrows)"
+      ]
+    ],
+    "default": "bars"
+  },
+  {
+    "name": "charts",
+    "label": "Charts",
+    "type": "group",
+    "help_text": "Add a second chart to show two side by side (bar lists).",
+    "occurrence": {
+      "min": 1,
+      "max": 2,
+      "sorting_label_field": "charts.title",
+      "default": 1
+    },
+    "children": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Chart title",
+        "help_text": "Sequence: the intro on the left, e.g. \"TV is becoming part of a sequence:\""
+      },
+      {
+        "name": "items",
+        "label": "Items",
+        "type": "group",
+        "occurrence": {
+          "min": 1,
+          "max": 12,
+          "sorting_label_field": "charts.items.caption",
+          "default": 3
+        },
+        "children": [
+          {
+            "name": "value",
+            "label": "Value",
+            "type": "number",
+            "display": "text",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "default": 50,
+            "help_text": "0–100. Sets the bar, donut and number."
+          },
+          {
+            "name": "caption",
+            "label": "Caption",
+            "type": "text",
+            "default": "Add a caption"
+          },
+          {
+            "name": "highlight",
+            "label": "Highlight (bright green bar)",
+            "type": "boolean",
+            "display": "checkbox",
+            "default": false
+          },
+          {
+            "name": "image",
+            "label": "Image (cards only)",
+            "type": "image",
+            "responsive": true,
+            "resizable": true,
+            "show_loading": true,
+            "default": {
+              "src": "",
+              "alt": "",
+              "width": 0,
+              "height": 0,
+              "size_type": "auto",
+              "loading": "lazy"
+            },
+            "help_text": "Upload at 2x the displayed size."
+          }
+        ],
+        "default": [
+          {
+            "value": 60,
+            "caption": "First item",
+            "highlight": false
+          },
+          {
+            "value": 45,
+            "caption": "Second item",
+            "highlight": false
+          },
+          {
+            "value": 30,
+            "caption": "Third item",
+            "highlight": false
+          }
+        ]
+      }
+    ],
+    "default": [
+      {
+        "title": "Chart title",
+        "items": [
+          {
+            "value": 60,
+            "caption": "First item",
+            "highlight": false
+          },
+          {
+            "value": 45,
+            "caption": "Second item",
+            "highlight": false
+          },
+          {
+            "value": 30,
+            "caption": "Third item",
+            "highlight": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "unit",
+    "label": "Unit after each number",
+    "type": "text",
+    "default": "%"
+  },
+  {
+    "name": "title_align",
+    "label": "Title alignment",
+    "type": "choice",
+    "display": "radio",
+    "choices": [
+      [
+        "left",
+        "Left"
+      ],
+      [
+        "center",
+        "Center"
+      ]
+    ],
+    "default": "left"
+  },
+  {
+    "name": "panel",
+    "label": "Background",
+    "type": "choice",
+    "display": "select",
+    "choices": [
+      [
+        "grey",
+        "Grey panel"
+      ],
+      [
+        "outline",
+        "Outlined panel"
+      ],
+      [
+        "none",
+        "None"
+      ]
+    ],
+    "default": "grey"
+  },
+  {
+    "name": "chart_width",
+    "label": "Width",
+    "type": "choice",
+    "display": "radio",
+    "choices": [
+      [
+        "wide",
+        "Wide (1200px)"
+      ],
+      [
+        "narrow",
+        "Copy column (900px)"
+      ]
+    ],
+    "default": "wide"
+  },
+  {
+    "name": "style",
+    "label": "Style",
+    "type": "group",
+    "tab": "STYLE",
+    "children": [
+      {
+        "name": "spacing_top",
+        "label": "Space above",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [
+            "0",
+            "None"
+          ],
+          [
+            "24",
+            "24px"
+          ],
+          [
+            "48",
+            "48px"
+          ],
+          [
+            "64",
+            "64px"
+          ],
+          [
+            "80",
+            "80px"
+          ],
+          [
+            "120",
+            "120px"
+          ]
+        ],
+        "default": "48",
+        "help_text": "Desktop value. Phones get about half."
+      },
+      {
+        "name": "spacing_bottom",
+        "label": "Space below",
+        "type": "choice",
+        "display": "select",
+        "choices": [
+          [
+            "0",
+            "None"
+          ],
+          [
+            "24",
+            "24px"
+          ],
+          [
+            "48",
+            "48px"
+          ],
+          [
+            "64",
+            "64px"
+          ],
+          [
+            "80",
+            "80px"
+          ],
+          [
+            "120",
+            "120px"
+          ]
+        ],
+        "default": "48",
+        "help_text": "Desktop value. Phones get about half."
+      }
+    ]
+  }
+]

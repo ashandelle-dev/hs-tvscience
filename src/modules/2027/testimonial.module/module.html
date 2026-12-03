@@ -2,6 +2,7 @@
 {% set pb = { "0": "pb-0", "32": "pb-8", "48": "pb-12", "64": "pb-12 md:pb-16", "80": "pb-12 md:pb-20", "96": "pb-16 md:pb-24", "112": "pb-16 md:pb-28", "120": "pb-16 md:pb-30", "128": "pb-16 md:pb-32" } %}
 {% set band = module.layout == "band" %}
 {% set split = module.layout == "split" %}
+{% set card = module.layout == "card" %}
 
 {% macro img_attrs(img) -%}
   src="{{ img.src }}" alt="{{ img.alt }}" {% if img.width %}width="{{ img.width }}"{% endif %} {% if img.height %}height="{{ img.height }}"{% endif %} loading="lazy"
@@ -102,7 +103,7 @@
 {% endfor %}
 
 <section class="{% if band or split %}bg-grey-050{% endif %} {{ pt[module.style.spacing_top] }} {{ pb[module.style.spacing_bottom] }}">
-  <div class="wrap {% if split %}max-w-feature{% elif not band %}max-w-content{% endif %}">
+  <div class="wrap {% if split %}max-w-feature{% elif card %}md:px-12{% elif not band %}max-w-content{% endif %}">
     {% if split %}
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-20 lg:pl-16">
         <div>
@@ -121,6 +122,30 @@
 
     {% elif band %}
       {% if slides|length > 1 %}{{ carousel(slides, false) }}{% else %}{{ band_slide(slides[0], false) }}{% endif %}
+
+    {% elif card %}
+      {# Report quote card: quote marks, quote, round headshot + name / title / company #}
+      <figure class="m-0 mx-auto flex max-w-report-quote flex-col gap-8 rounded-32 bg-grey-050 p-6 md:gap-12 md:p-12">
+        <svg class="block h-auto w-12 md:w-14" width="54" height="19" viewBox="0 0 54 19" fill="none" aria-hidden="true">
+          <path class="fill-black" d="M9.84069 1.75385C7.16344 4.38461 5.13742 7.16154 4.34148 9.57308C5.06506 9.2077 5.861 9.06154 6.51222 9.06154C8.90004 9.06154 10.8537 11.1077 10.8537 13.5923C10.8537 16.5154 8.68296 18.6346 5.78864 18.6346C2.31546 18.6346 0 15.9308 0 11.9115C0 8.18462 2.60489 3.65385 6.51222 0L9.84069 1.75385ZM12.9521 11.9115C12.9521 8.18462 15.557 3.65385 19.4643 0L22.7928 1.75385C20.1155 4.31154 18.0895 7.16154 17.3659 9.57308C18.0171 9.2077 18.7407 9.06154 19.4643 9.06154C21.7798 9.06154 23.7334 11.1077 23.7334 13.5923C23.7334 16.5154 21.635 18.6346 18.7407 18.6346C15.2675 18.6346 12.9521 15.9308 12.9521 11.9115Z"/>
+          <path class="fill-grey-100" d="M44.087 17.1731C46.8366 14.6885 48.7902 11.9115 49.5862 9.5C48.9349 9.79231 48.139 9.93846 47.4878 9.93846C45.1 9.93846 43.1463 7.89231 43.1463 5.40769C43.1463 2.48462 45.317 0.365389 48.2114 0.365389C51.6845 0.365389 54 3.06923 54 7.08846C54 10.8154 51.3228 15.3462 47.4878 19L44.087 17.1731ZM30.1942 5.40769C30.1942 2.48462 32.365 0.365389 35.2593 0.365389C38.7325 0.365389 41.0479 3.06923 41.0479 7.08846C41.0479 10.8154 38.3707 15.3462 34.5357 19L31.2072 17.1731C33.8845 14.6885 35.8381 11.9115 36.6341 9.42692C35.9829 9.79231 35.1869 9.93846 34.5357 9.93846C32.1479 9.93846 30.1942 7.89231 30.1942 5.40769Z"/>
+        </svg>
+        {% if module.quote.value %}
+          <blockquote class="m-0 text-lead text-black md:text-report-quote">{{ module.quote.value }}</blockquote>
+        {% endif %}
+        {% if module.author_name or module.author_title %}
+          <figcaption class="flex items-center gap-4 text-body-loose md:gap-6">
+            {% if module.author_photo.src %}
+              <img {{ img_attrs(module.author_photo) }} class="block h-16 w-16 shrink-0 rounded-full bg-tvgreen-400 object-cover md:h-20 md:w-20">
+            {% endif %}
+            <div>
+              {% if module.author_name %}<p class="m-0 font-bold text-black">{{ module.author_name }}</p>{% endif %}
+              {% if module.author_title %}<p class="m-0 text-grey-350">{{ module.author_title }}</p>{% endif %}
+              {% if module.author_company %}<p class="m-0 text-grey-350">{{ module.author_company }}</p>{% endif %}
+            </div>
+          </figcaption>
+        {% endif %}
+      </figure>
 
     {% else %}
       <figure class="m-0 grid gap-10 lg:grid-cols-quote lg:items-center lg:gap-0">
