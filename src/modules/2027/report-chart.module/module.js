@@ -34,12 +34,12 @@
     function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        var chart = entry.target;
-        observer.unobserve(chart);
+        var unit = entry.target;
+        observer.unobserve(unit);
         // Next frame so the zero state paints before the transition starts
         requestAnimationFrame(function () {
-          chart.classList.add("is-visible");
-          chart.querySelectorAll("[data-count]").forEach(countUp);
+          unit.classList.add("is-visible");
+          unit.querySelectorAll("[data-count]").forEach(countUp);
         });
       });
     },
@@ -48,12 +48,16 @@
 
   charts.forEach(function (chart) {
     chart.setAttribute("data-report-ready", "");
-    chart.classList.add("report-anim");
-    chart.querySelectorAll("[data-count]").forEach(function (el) {
-      el.setAttribute("data-final", el.textContent.trim());
-      var parts = parse(el);
-      if (parts) el.textContent = parts.before + "0" + parts.after;
+    // A chart animates as one unit, unless it marks parts (e.g. two stacked bar lists) that animate on their own
+    var units = chart.querySelectorAll("[data-report-unit]");
+    (units.length ? Array.prototype.slice.call(units) : [chart]).forEach(function (unit) {
+      unit.classList.add("report-anim");
+      unit.querySelectorAll("[data-count]").forEach(function (el) {
+        el.setAttribute("data-final", el.textContent.trim());
+        var parts = parse(el);
+        if (parts) el.textContent = parts.before + "0" + parts.after;
+      });
+      observer.observe(unit);
     });
-    observer.observe(chart);
   });
 })();

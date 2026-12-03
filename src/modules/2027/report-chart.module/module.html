@@ -50,7 +50,8 @@
     {% if kind == "bars" %}
       <div class="grid gap-6 {% if charts|length > 1 %}lg:grid-cols-2{% endif %}">
         {% for c in charts %}
-          <div class="flex flex-col gap-8 {% if grey %}px-6 py-8 md:p-12{% endif %}">
+          {# Each list animates on its own: the two lists stack on mobile #}
+          <div class="flex flex-col gap-8 {% if grey %}px-6 py-8 md:p-12{% endif %}" data-report-unit>
             {{ title(c.title, "") }}
             <ul class="m-0 flex list-none flex-col gap-6 p-0 md:gap-8">
               {% for item in c.items %}
@@ -149,20 +150,22 @@
       </div>
 
     {% elif kind == "sequence" %}
-      <div class="flex flex-col items-center gap-4 text-center lg:flex-row lg:gap-8 lg:text-left">
+      {# One row on desktop for up to 4 steps; longer sequences stay stacked so they never overflow #}
+      {% set row = count <= 4 %}
+      <div class="flex flex-col items-center gap-4 text-center {% if row %}lg:flex-row lg:gap-8 lg:text-left{% endif %}">
         {% if chart.title %}
-          <p class="m-0 text-body-loose text-black md:text-lead lg:min-w-0 lg:flex-1">{{ chart.title }}</p>
-          <span class="hidden self-stretch border-0 border-l-stroke-s border-solid border-grey-100 lg:block" aria-hidden="true"></span>
+          <p class="m-0 text-body-loose text-black md:text-lead {% if row %}lg:min-w-0 lg:flex-1{% endif %}">{{ chart.title }}</p>
+          {% if row %}<span class="hidden self-stretch border-0 border-l-stroke-s border-solid border-grey-100 lg:block" aria-hidden="true"></span>{% endif %}
         {% endif %}
-        <div class="flex flex-col items-center gap-4 lg:contents">
+        <div class="flex flex-col items-center gap-4 {% if row %}lg:contents{% endif %}">
           {% for item in chart.items %}
             {% if not loop.first %}
-              <svg class="block h-report-arrow w-report-arrow shrink-0 rotate-90 lg:rotate-0" viewBox="0 0 62 62" fill="none" aria-hidden="true">
+              <svg class="block h-report-arrow w-report-arrow shrink-0 rotate-90 {% if row %}lg:rotate-0{% endif %}" viewBox="0 0 62 62" fill="none" aria-hidden="true">
                 <circle cx="31" cy="31" r="31" class="fill-grey-050"></circle>
                 <path class="fill-black" fill-rule="evenodd" clip-rule="evenodd" d="M33.3737 22.793L42.0808 31.5001L33.3737 40.2072L31.9595 38.793L38.2524 32.5001H18.6666V30.5001H38.2524L31.9595 24.2072L33.3737 22.793Z"></path>
               </svg>
             {% endif %}
-            <p class="m-0 text-balance text-center text-report-figure font-heavy text-black lg:min-w-0 lg:flex-1">{{ item.caption }}</p>
+            <p class="m-0 text-balance text-center text-report-figure font-heavy text-black {% if row %}lg:min-w-0 lg:flex-1{% endif %}">{{ item.caption }}</p>
           {% endfor %}
         </div>
       </div>

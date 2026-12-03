@@ -133,7 +133,7 @@
         {% if module.quote.value %}
           <blockquote class="m-0 text-lead text-black md:text-report-quote">{{ module.quote.value }}</blockquote>
         {% endif %}
-        {% if module.author_name or module.author_title %}
+        {% if module.author_name or module.author_title or module.author_company or module.author_photo.src %}
           <figcaption class="flex items-center gap-4 text-body-loose md:gap-6">
             {% if module.author_photo.src %}
               <img {{ img_attrs(module.author_photo) }} class="block h-16 w-16 shrink-0 rounded-full bg-tvgreen-400 object-cover md:h-20 md:w-20">
